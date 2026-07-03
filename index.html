@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kwube • Igbo Speech Demo</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Kwube</h1>
+        <p>Igbo Speech Recognition Demo</p>
+    </header>
+
+    <!-- ========================= -->
+    <!-- SPEECH CARD -->
+    <!-- ========================= -->
+
+    <section class="card">
+
+        <button id="micBtn" class="mic-btn">
+            🎤
+        </button>
+
+        <p id="micLabel" class="mic-label">
+            Click to Start Listening
+        </p>
+
+        <div id="status" class="status ready">
+            Ready
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- TRANSCRIPT -->
+    <!-- ========================= -->
+
+    <section class="card">
+
+        <div class="section-header">
+            <h2>Raw Transcript</h2>
+        </div>
+
+        <textarea
+                id="transcript"
+                placeholder="Your transcript will appear here..."
+                rows="7"></textarea>
+
+        <div class="button-row">
+
+            <button
+                    id="sendBtn"
+                    class="primary"
+                    disabled>
+                Send to Kwube
+            </button>
+
+            <button
+                    id="clearBtn"
+                    class="secondary">
+                Clear
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- LOADING -->
+    <!-- ========================= -->
+
+    <section
+            id="loadingCard"
+            class="card hidden">
+
+        <div class="spinner"></div>
+
+        <p>
+            Sending transcript to Kwube...
+        </p>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- RESPONSE -->
+    <!-- ========================= -->
+
+    <section
+            id="responseCard"
+            class="card hidden">
+
+        <h2>Backend Response</h2>
+
+        <div class="field">
+
+            <label>Igbo Text</label>
+
+            <div
+                    id="igboText"
+                    class="output">
+            </div>
+
+        </div>
+
+        <div class="field">
+
+            <label>Translation</label>
+
+            <div
+                    id="translation"
+                    class="output">
+            </div>
+
+        </div>
+
+        <div class="field">
+
+            <label>Intent</label>
+
+            <div
+                    id="intent"
+                    class="output">
+            </div>
+
+        </div>
+
+        <div class="field">
+
+            <label>Result</label>
+
+            <div
+                    id="result"
+                    class="output">
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- RAW JSON -->
+    <!-- ========================= -->
+
+    <section
+            id="jsonCard"
+            class="card hidden">
+
+        <details>
+
+            <summary>
+                Raw JSON Response
+            </summary>
+
+            <pre id="jsonOutput"></pre>
+
+        </details>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- ERROR -->
+    <!-- ========================= -->
+
+    <section
+            id="errorCard"
+            class="card error hidden">
+
+        <h3>Error</h3>
+
+        <p id="errorMessage"></p>
+
+    </section>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

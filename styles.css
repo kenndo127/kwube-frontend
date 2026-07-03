@@ -1,0 +1,560 @@
+/* ===========================
+   RESET
+=========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+
+    --success: #16a34a;
+    --warning: #d97706;
+    --danger: #dc2626;
+
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --border: #e5e7eb;
+
+    --text: #111827;
+    --muted: #6b7280;
+
+    --shadow: 0 10px 30px rgba(0,0,0,.06);
+
+    --radius: 16px;
+
+    --transition: .25s ease;
+}
+
+body {
+
+    font-family:
+            Inter,
+            system-ui,
+            -apple-system,
+            BlinkMacSystemFont,
+            "Segoe UI",
+            sans-serif;
+
+    background: var(--bg);
+
+    color: var(--text);
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    padding: 50px 20px;
+}
+
+/* ===========================
+   LAYOUT
+=========================== */
+
+.container {
+
+    width: 100%;
+    max-width: 820px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+header {
+
+    text-align: center;
+}
+
+header h1 {
+
+    font-size: 2rem;
+    font-weight: 700;
+
+    margin-bottom: 8px;
+}
+
+header p {
+
+    color: var(--muted);
+}
+
+/* ===========================
+   CARD
+=========================== */
+
+.card {
+
+    background: white;
+
+    border-radius: var(--radius);
+
+    border: 1px solid var(--border);
+
+    padding: 28px;
+
+    box-shadow: var(--shadow);
+
+    animation: fadeIn .35s ease;
+}
+
+.hidden {
+
+    display: none;
+}
+
+/* ===========================
+   MICROPHONE
+=========================== */
+
+.mic-btn {
+
+    width: 110px;
+    height: 110px;
+
+    border-radius: 50%;
+
+    border: none;
+
+    cursor: pointer;
+
+    background: var(--primary);
+
+    color: white;
+
+    font-size: 2.5rem;
+
+    transition: var(--transition);
+
+    display: block;
+
+    margin: auto;
+}
+
+.mic-btn:hover {
+
+    transform: scale(1.05);
+
+    background: var(--primary-dark);
+}
+
+.mic-btn:disabled {
+
+    opacity: .5;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+.mic-btn.listening {
+
+    background: var(--danger);
+
+    animation: pulse 1.4s infinite;
+}
+
+.mic-label {
+
+    margin-top: 18px;
+
+    text-align: center;
+
+    font-weight: 500;
+}
+
+/* ===========================
+   STATUS
+=========================== */
+
+.status {
+
+    margin: 20px auto 0;
+
+    width: fit-content;
+
+    padding: 8px 18px;
+
+    border-radius: 999px;
+
+    font-size: .9rem;
+
+    font-weight: 600;
+}
+
+.ready {
+
+    background: #eef6ff;
+    color: var(--primary);
+}
+
+.listening {
+
+    background: #fff3f3;
+    color: var(--danger);
+}
+
+.processing {
+
+    background: #fff8eb;
+    color: var(--warning);
+}
+
+.success {
+
+    background: #edfdf3;
+    color: var(--success);
+}
+
+.error-status {
+
+    background: #fdecec;
+    color: var(--danger);
+}
+
+/* ===========================
+   TEXTAREA
+=========================== */
+
+.section-header {
+
+    margin-bottom: 16px;
+}
+
+.section-header h2 {
+
+    font-size: 1.15rem;
+}
+
+textarea {
+
+    width: 100%;
+
+    resize: vertical;
+
+    min-height: 170px;
+
+    border-radius: 12px;
+
+    border: 1px solid var(--border);
+
+    padding: 16px;
+
+    font-size: 1rem;
+
+    line-height: 1.7;
+
+    outline: none;
+
+    transition: .2s;
+}
+
+textarea:focus {
+
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.button-row {
+
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 18px;
+
+    flex-wrap: wrap;
+}
+
+button {
+
+    cursor: pointer;
+
+    transition: var(--transition);
+
+    border: none;
+
+    border-radius: 10px;
+
+    padding: 14px 22px;
+
+    font-size: .95rem;
+
+    font-weight: 600;
+}
+
+button:disabled {
+
+    opacity: .5;
+
+    cursor: not-allowed;
+}
+
+.primary {
+
+    background: var(--primary);
+
+    color: white;
+}
+
+.primary:hover:not(:disabled) {
+
+    background: var(--primary-dark);
+}
+
+.secondary {
+
+    background: #eceff3;
+
+    color: #374151;
+}
+
+.secondary:hover {
+
+    background: #dfe4ea;
+}
+
+/* ===========================
+   RESPONSE
+=========================== */
+
+.field {
+
+    margin-top: 22px;
+}
+
+.field:first-of-type {
+
+    margin-top: 18px;
+}
+
+.field label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: 600;
+
+    color: var(--muted);
+}
+
+.output {
+
+    min-height: 55px;
+
+    padding: 14px;
+
+    border-radius: 10px;
+
+    border: 1px solid var(--border);
+
+    background: #fafafa;
+
+    white-space: pre-wrap;
+
+    word-break: break-word;
+
+    line-height: 1.7;
+}
+
+/* ===========================
+   JSON
+=========================== */
+
+details {
+
+    cursor: pointer;
+}
+
+summary {
+
+    font-weight: 600;
+
+    margin-bottom: 15px;
+}
+
+pre {
+
+    margin-top: 15px;
+
+    background: #0f172a;
+
+    color: #e2e8f0;
+
+    padding: 18px;
+
+    border-radius: 10px;
+
+    overflow-x: auto;
+
+    font-size: .9rem;
+
+    line-height: 1.6;
+}
+
+/* ===========================
+   ERROR
+=========================== */
+
+.error {
+
+    border-left: 5px solid var(--danger);
+}
+
+.error h3 {
+
+    color: var(--danger);
+
+    margin-bottom: 8px;
+}
+
+#errorMessage {
+
+    line-height: 1.6;
+}
+
+/* ===========================
+   SPINNER
+=========================== */
+
+.spinner {
+
+    width: 48px;
+
+    height: 48px;
+
+    border: 5px solid #e5e7eb;
+
+    border-top-color: var(--primary);
+
+    border-radius: 50%;
+
+    margin: auto;
+
+    animation: spin .8s linear infinite;
+}
+
+#loadingCard {
+
+    text-align: center;
+}
+
+#loadingCard p {
+
+    margin-top: 18px;
+
+    color: var(--muted);
+
+    font-weight: 500;
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+
+@keyframes spin {
+
+    to {
+
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+
+    0% {
+
+        transform: scale(1);
+
+        box-shadow: 0 0 0 0 rgba(220,38,38,.45);
+    }
+
+    70% {
+
+        transform: scale(1.08);
+
+        box-shadow: 0 0 0 20px rgba(220,38,38,0);
+    }
+
+    100% {
+
+        transform: scale(1);
+
+        box-shadow: 0 0 0 0 rgba(220,38,38,0);
+    }
+}
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(12px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width: 640px) {
+
+    body {
+
+        padding: 20px 14px;
+    }
+
+    .card {
+
+        padding: 22px;
+    }
+
+    .mic-btn {
+
+        width: 90px;
+        height: 90px;
+
+        font-size: 2rem;
+    }
+
+    .button-row {
+
+        flex-direction: column;
+    }
+
+    .button-row button {
+
+        width: 100%;
+    }
+
+    header h1 {
+
+        font-size: 1.7rem;
+    }
+
+}
